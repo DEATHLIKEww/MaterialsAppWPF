@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MaterialsAppWPF/MaterialsAppWPF.csproj" Id="296d7ab3-a013-4d37-b498-9d4d6af4cc63" />
+  <Project Path="MaterialsCalculator.Tests/MaterialsCalculator.Tests.csproj" Id="e7cd0c1d-a108-4224-bd93-69074c49bd3e" />
+  <Project Path="MaterialsCalculator/MaterialsCalculator.csproj" Id="f51e8222-7d7b-496b-9804-7f238bc2bbfd" />
+</Solution>

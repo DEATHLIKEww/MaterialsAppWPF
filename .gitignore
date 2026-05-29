@@ -1,0 +1,8 @@
+# Visual Studio временные файлы
+.vs/
+bin/
+obj/
+Debug/
+Release/
+*.user
+*.suo

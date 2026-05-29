@@ -1,0 +1,102 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" x:Class="MaterialsAppWPF.MainWindow"
+        Title="Учет материалов" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Comic Sans MS" FontSize="12">
+
+    <Grid Background="#FFFFFF">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель с логотипом и заголовком -->
+        <Border Grid.Row="0" Background="#ABCFCE">
+            <StackPanel Orientation="Horizontal" Margin="10">
+                <Image Source="Мозаика.png" Width="50" Height="50" Margin="5" VerticalAlignment="Center"/>
+                <TextBlock Text="Мозаика" FontSize="24" FontWeight="Bold" 
+                           VerticalAlignment="Center" Margin="15,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ListBox с карточками материалов -->
+        <ListBox x:Name="lbMaterials" Grid.Row="1" Margin="10" Width="Auto" HorizontalAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#F9F9F9" BorderBrush="#ABCFCE" BorderThickness="1" 
+                            CornerRadius="8" Margin="0,0,0,10" Width="750" Padding="12"
+                            Tag="{Binding Id}">
+                        <Border.Style>
+                            <Style TargetType="{x:Type Border}">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#E8F0FE"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <!-- Тип | Наименование материала -->
+                            <TextBlock FontSize="14" FontWeight="Bold"><Run Text="{Binding MaterialType}"/><Run Text=" "/><Run Text=" | "/><Run Text=" "/><Run Text="{Binding Name}"/></TextBlock>
+
+                            <Border Height="1" Background="#ABCFCE" Margin="0,8,0,8"/>
+
+                            <!-- Минимальное количество -->
+                            <StackPanel Orientation="Horizontal" Margin="0,3">
+                                <TextBlock Text="Минимальное количество: " FontWeight="Bold" Width="160"/>
+                                <TextBlock Text="{Binding MinQuantity}" Margin="5,0"/>
+                                <TextBlock Text="{Binding Unit}"/>
+                            </StackPanel>
+
+                            <!-- Количество на складе -->
+                            <StackPanel Orientation="Horizontal" Margin="0,3">
+                                <TextBlock Text="Количество на складе: " FontWeight="Bold" Width="140"/>
+                                <TextBlock Text="{Binding QuantityOnStock}" Margin="5,0"/>
+                                <TextBlock Text="{Binding Unit}"/>
+                            </StackPanel>
+
+                            <!-- Цена и единица измерения -->
+                            <StackPanel Orientation="Horizontal" Margin="0,3">
+                                <TextBlock Text="Цена: " FontWeight="Bold" Width="35"/>
+                                <TextBlock Text="{Binding Price, StringFormat=N2}" Margin="3,0"/>
+                                <TextBlock Text="р / Единица измерения: "/>
+                                <TextBlock Text="{Binding Unit}"/>
+                            </StackPanel>
+
+                            <Border Height="1" Background="#ABCFCE" Margin="0,8,0,8"/>
+
+                            <!-- Стоимость партии -->
+                            <StackPanel Orientation="Horizontal" Margin="400,-70,5,6">
+                                <TextBlock Text="Стоимость партии: " FontWeight="Bold" Width="160"/>
+                                <TextBlock Text="{Binding BatchCost, StringFormat=N2}" Margin="5,0" Foreground="#D32F2F"/>
+                                <TextBlock Text="р"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Нижняя панель с кнопками -->
+        <Border Grid.Row="2" Background="#ABCFCE">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button x:Name="btnAdd" Content="Добавить материал" Width="150" Height="35" Margin="10"
+                        Background="#546F94" Foreground="White" FontWeight="Bold"
+                        Click="BtnAdd_Click"/>
+                <Button x:Name="btnEdit" Content="Редактировать" Width="130" Height="35" Margin="10"
+                        Background="#546F94" Foreground="White" FontWeight="Bold"
+                        Click="BtnEdit_Click"/>
+                <Button x:Name="btnSuppliers" Content="Поставщики" Width="120" Height="35" Margin="10"
+                        Background="#546F94" Foreground="White" FontWeight="Bold"
+                        Click="BtnSuppliers_Click"/>
+                <Button x:Name="btnRefresh" Content="Обновить" Width="100" Height="35" Margin="10"
+                        Background="#546F94" Foreground="White" FontWeight="Bold"
+                        Click="BtnRefresh_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
